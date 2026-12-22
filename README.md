@@ -28,8 +28,8 @@ This app's `.env.local` points at the local stack (`http://127.0.0.1:54421`-styl
 
 ### Prerequisites
 
-- Node.js 16+ installed locally
-- Access to the shared Supabase project for auth (ask Mr. Kawamura, or check the other RCS apps' env vars — they all point at the same project)
+- Node.js 18.17+ installed locally
+- The local `supabase-local/shared` stack running, for auth, and Course Hub running on port 3005
 - A Course Hub API key (ask Mr. Kawamura) — required for the course/roster proxy to work
 
 ### 1. Environment Variables
@@ -44,7 +44,7 @@ COURSE_HUB_URL=
 COURSE_HUB_API_KEY=
 ```
 
-Get the Supabase values from the Supabase dashboard → Project Settings → API Keys, on the shared project (used for auth only). Get `COURSE_HUB_URL`/`COURSE_HUB_API_KEY` from Course Hub — Group Maker calls its API to read courses and rosters. **Never commit real values** — `.env.local` is gitignored, and `.env.example` should only ever hold blank placeholders.
+The Supabase URL is `http://127.0.0.1:54421` (used for auth only); `supabase-local/shared/KEYS.md` says where the two keys are. `COURSE_HUB_URL` is `http://localhost:3005`, and `COURSE_HUB_API_KEY` comes from Course Hub — Group Maker calls its API to read courses and rosters. **Never commit real values** — `.env.local` is gitignored, and `.env.example` should only ever hold blank placeholders.
 
 ### 2. Data
 
@@ -54,8 +54,8 @@ Group Maker has no database of its own. `app/api/courses` and `app/api/courses/[
 
 ```bash
 npm install
-npm run dev
-# http://localhost:3000 — sign in with your @myrcs.ca account
+npm run dev -- -p 3007
+# http://localhost:3007 — sign in with your @myrcs.ca account
 ```
 
 ## Project Structure

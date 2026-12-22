@@ -9,17 +9,16 @@ Course Hub through its API; Supabase is used only to sign in with the same
 You need two sets of values. Neither belongs in the repo — put them in
 `.env.local`, which is gitignored.
 
-### 1.1: Shared Supabase project (auth only)
+### 1.1: Shared Supabase stack (auth only)
 
-Group Maker authenticates against the shared project, "kawabunga8's Project" —
-the same one TOC-Dayplans, Course Hub, Report Card Tool and KawaHoot use. Ask
-Mr. Kawamura, or copy the values from any of those apps' env vars.
-
-From the Supabase dashboard, **Project Settings → API Keys**:
+Group Maker authenticates against the local `supabase-local/shared` stack, the
+same one Course Hub, Report Card Tool and TOC-Dayplans use. (KawaHoot has its
+own stack, so its keys will not work here.) `supabase-local/shared/KEYS.md` says
+where the values are kept.
 
 | Variable | Where it comes from |
 |---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Project URL, `https://xxxxx.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_URL` | `http://127.0.0.1:54421` |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` | Publishable (client-side) key |
 | `SUPABASE_SECRET_KEY` | Secret key — server-side only, never exposed to the browser |
 
@@ -33,7 +32,7 @@ the app signs in but shows no classes.
 
 | Variable | Where it comes from |
 |---|---|
-| `COURSE_HUB_URL` | Course Hub's base URL, no trailing slash |
+| `COURSE_HUB_URL` | `http://localhost:3005` (no trailing slash) |
 | `COURSE_HUB_API_KEY` | Course Hub API key — ask Mr. Kawamura |
 
 ## Phase 2: Local Development
@@ -56,11 +55,13 @@ Confirm `.env.local` does not appear in `git status` before committing anything.
 
 ### 2.3: Run
 
+Start the shared stack and Course Hub first, then:
+
 ```bash
-npm run dev
+npm run dev -- -p 3007
 ```
 
-Then open http://localhost:3000. You should be redirected to a login page —
+Then open http://localhost:3007. You should be redirected to a login page —
 `middleware.ts` gates every route. Sign in with your `@myrcs.ca` account.
 
 ## Phase 3: Verify
@@ -96,10 +97,11 @@ is required server-side even though the browser never sees it.
 current quarter only. Courses with no quarter set run all year and always show;
 quarter-scoped ones appear only in their own quarter.
 
-**Port 3000 already in use**
+**Port 3007 already in use** — probably Group Maker is already running. See what
+holds the port before stopping it:
 
 ```bash
-kill $(lsof -t -i :3000)
+lsof -i :3007
 ```
 
 ## File Reference
